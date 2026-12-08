@@ -1,0 +1,25 @@
+-- Create these measures in Power BI after importing blinkit_cleaned.csv.
+Total Sales = SUM(blinkit_cleaned[Sales])
+
+Average Sales = AVERAGE(blinkit_cleaned[Sales])
+
+Item Records = COUNTROWS(blinkit_cleaned)
+
+Unique Products = DISTINCTCOUNT(blinkit_cleaned[Item_Identifier])
+
+Unique Outlets = DISTINCTCOUNT(blinkit_cleaned[Outlet_Identifier])
+
+Average Rating = AVERAGE(blinkit_cleaned[Rating])
+
+Sales Contribution % =
+DIVIDE(
+    [Total Sales],
+    CALCULATE([Total Sales], ALL(blinkit_cleaned)),
+    0
+)
+
+Missing Item Weight =
+CALCULATE(
+    COUNTROWS(blinkit_cleaned),
+    ISBLANK(blinkit_cleaned[Item_Weight])
+)
