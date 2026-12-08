@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+*.pyc
+.DS_Store
+# Add raw data only if redistribution is permitted
